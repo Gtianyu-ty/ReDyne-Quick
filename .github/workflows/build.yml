@@ -1,0 +1,30 @@
+name: Build ReDyne IPA
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 30
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Extract source
+        run: unzip -q ReDyne-Quick-Source.zip
+
+      - name: Build IPA
+        run: bash ReDyne-main/scripts/build-ipa.sh
+
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: ReDyne-Quick-Unsigned
+          path: ReDyne-main/build-ipa/ReDyne-Quick-Unsigned.ipa
+          if-no-files-found: error
